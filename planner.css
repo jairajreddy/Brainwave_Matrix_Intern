@@ -1,0 +1,200 @@
+/* === Global === */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* === Background === */
+.animated-gradient-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(270deg, #3a1c71, #d76d77, #ffaf7b);
+  background-size: 600% 600%;
+  animation: gradientFlow 18s ease infinite;
+  z-index: -3;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.background-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+  z-index: -2;
+}
+
+/* === Layout === */
+.main-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 30px;
+}
+
+/* === Planner Card === */
+.planner-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  width: 100%;
+  max-width: 600px;
+  padding: 40px;
+  color: #fff;
+  animation: fadeInUp 1.2s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-weight: 300;
+  color: #eee;
+}
+
+/* === Form === */
+.input-block {
+  margin-bottom: 15px;
+}
+
+.input-block label {
+  display: block;
+  margin-bottom: 5px;
+  color: #f0f0f0;
+  font-weight: 500;
+}
+
+.input-wrapper input,
+input[type="text"] {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  outline: none;
+  backdrop-filter: blur(5px);
+}
+
+input::placeholder {
+  color: #ddd;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  margin-top: 10px;
+  background: #ffffff33;
+  color: #fff;
+  border: 1px solid #ffffff55;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #ffffff55;
+}
+
+/* === Tasks === */
+.task-section {
+  margin-top: 30px;
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+.task span {
+  font-size: 16px;
+  flex: 1;
+  word-break: break-word;
+}
+
+.task strong {
+  font-size: 14px;
+  margin-left: 15px;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.task button {
+  background: #ff4e4e;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: auto;
+  margin-top: 10px;
+  transition: background 0.3s ease;
+}
+
+.task button:hover {
+  background: #e63737;
+}
+
+/* === Footer === */
+footer {
+  margin-top: 30px;
+  text-align: center;
+  color: #eee;
+  font-size: 13px;
+}
+
+/* === Responsive Task Card Fix === */
+@media (max-width: 480px) {
+  .task {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .task button {
+    margin-top: 10px;
+    align-self: flex-end;
+  }
+}
+.task .timer {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #ccc;
+}
+
